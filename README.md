@@ -327,6 +327,9 @@ schema_version: 1
 toolkits:
   matlab-agentic-toolkit:
     repo: "https://git.corp.example.com/mirror/matlab-agentic-toolkit"
+    matlab-packages:
+      - name: matk-matlab-core
+        source: "https://git.corp.example.com/mirror/binaries/matk-matlab-core.mltbx"
 
   simulink-agentic-toolkit:
     repo: "https://git.corp.example.com/mirror/simulink-agentic-toolkit"
@@ -347,12 +350,16 @@ toolkits:
 
 **Local files:** With `type: filesystem`, the installer uses the folder exactly as it is on disk, even if it is a git clone, so check out the release tag you want first. Using `--version` does not change which files are installed, and using `type: git` with a local path is not supported.
 
-You must also specify the release artifacts each toolkit needs:
+You must also specify the release artifacts of every toolkit, even if you use only one toolkit.
 
-1. Download the files listed under `mcp-servers` and `matlab-packages` in the `manifest.yaml` file of each toolkit:
-- [MATLAB MCP Server Manifest (GitHub)](https://github.com/matlab/matlab-mcp-server/blob/main/manifest.yaml)
-- [MATLAB Agentic Toolkit Manifest (GitHub)](https://github.com/matlab/matlab-agentic-toolkit/blob/main/manifest.yaml)
-- [Simulink Agentic Toolkit Manifest (GitHub)](https://github.com/matlab/simulink-agentic-toolkit/blob/main/manifest.yaml)
+1. Download the files listed under `mcp-servers` and `matlab-packages` in the `manifest.yaml` file of each toolkit folder for the release you want to use.
+
+   | Toolkit | Manifest | Latest Release |
+   |---------|----------|----------------|
+   | MATLAB MCP Server | [manifest.yaml (GitHub)](https://github.com/matlab/matlab-mcp-server/blob/main/manifest.yaml) | [Releases (GitHub)](https://github.com/matlab/matlab-mcp-server/releases) |
+   | MATLAB Agentic Toolkit | [manifest.yaml (GitHub)](https://github.com/matlab/matlab-agentic-toolkit/blob/main/manifest.yaml) | [Releases (GitHub)](https://github.com/matlab/matlab-agentic-toolkit/releases) |
+   | Simulink Agentic Toolkit | [manifest.yaml (GitHub)](https://github.com/matlab/simulink-agentic-toolkit/blob/main/manifest.yaml) | [Releases (GitHub)](https://github.com/matlab/simulink-agentic-toolkit/releases) |
+
 2. Reference them by the same `name`. The `source` values can be local paths or `https://` URLs.
 3. For the MCP server binaries, specify paths for all four platforms: `linux_x64`, `macos_x64`, `macos_arm64`, and `windows_x64`.
   
@@ -363,6 +370,9 @@ toolkits:
   matlab-agentic-toolkit:
     repo: "C:/agentic-toolkits/matlab-agentic-toolkit"
     type: filesystem
+    matlab-packages:
+      - name: matk-matlab-core
+        source: "C:/agentic-toolkits/binaries/matk-matlab-core.mltbx"
 
   simulink-agentic-toolkit:
     repo: "C:/agentic-toolkits/simulink-agentic-toolkit"
