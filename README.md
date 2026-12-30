@@ -254,6 +254,10 @@ Show installed toolkits, MCP servers, MATLAB installations, and configured agent
 .\agentic-toolkit-installer.exe status
 ```
 
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--output-format <format>` | `text` | Set output format. `text` shows the summary above. `json` prints a versioned JSON document for programs, at the latest version this installer produces. `json-v<major>`, such as `json-v1`, pins the major version of that document. Programs should pin a major version. |
+
 #### `uninstall`<!-- omit from toc -->
 
 Remove all toolkits, agent configurations, MATLAB toolboxes, and the app data folder.
